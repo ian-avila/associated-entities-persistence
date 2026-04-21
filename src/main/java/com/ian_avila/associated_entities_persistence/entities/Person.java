@@ -19,6 +19,9 @@ public class Person {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    public Person() {
+    }
+
     public Person(Long id, String name, Double salary, Department department) {
         this.id = id;
         this.name = name;
