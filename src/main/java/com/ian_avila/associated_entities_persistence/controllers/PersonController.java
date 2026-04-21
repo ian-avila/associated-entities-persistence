@@ -1,8 +1,7 @@
 package com.ian_avila.associated_entities_persistence.controllers;
 
-import com.ian_avila.associated_entities_persistence.dto.PersonDepartmentDTO;
+import com.ian_avila.associated_entities_persistence.dto.PersonDTO;
 import com.ian_avila.associated_entities_persistence.service.PersonService;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,8 +20,8 @@ public class PersonController {
     }
 
     @PostMapping
-    public ResponseEntity<PersonDepartmentDTO> insert(@RequestBody PersonDepartmentDTO dto) {
-        PersonDepartmentDTO responseDTO = service.insert(dto);
+    public ResponseEntity<PersonDTO> insert(@RequestBody PersonDTO dto) {
+        PersonDTO responseDTO = service.insert(dto);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(responseDTO.getId()).toUri()).body(responseDTO);
     }
 }

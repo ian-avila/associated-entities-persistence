@@ -1,22 +1,22 @@
 package com.ian_avila.associated_entities_persistence.dto;
 
-public class PersonDepartmentDTO {
+public class PersonDTO {
 
     private Long id;
 
     private String name;
     private Double salary;
 
-    private DepartmentDTO department;
+    private Long departmentId;
 
-    public PersonDepartmentDTO() {
+    public PersonDTO() {
     }
 
-    public PersonDepartmentDTO(Long id, String name, Double salary, DepartmentDTO department) {
+    public PersonDTO(Long id, String name, Double salary, Long departmentId) {
         this.id = id;
         this.name = name;
         this.salary = salary;
-        this.department = department;
+        this.departmentId = departmentId;
     }
 
     public Long getId() {
@@ -31,7 +31,8 @@ public class PersonDepartmentDTO {
         return salary;
     }
 
-    public DepartmentDTO getDepartment() {
-        return department;
+    public Long getDepartmentId() {
+        return departmentId;
     }
 }
+

@@ -1,7 +1,7 @@
 package com.ian_avila.associated_entities_persistence.service;
 
 import com.ian_avila.associated_entities_persistence.dto.DepartmentDTO;
-import com.ian_avila.associated_entities_persistence.dto.PersonDepartmentDTO;
+import com.ian_avila.associated_entities_persistence.dto.PersonDTO;
 import com.ian_avila.associated_entities_persistence.entities.Department;
 import com.ian_avila.associated_entities_persistence.entities.Person;
 import com.ian_avila.associated_entities_persistence.repository.DepartmentRepository;
@@ -22,22 +22,20 @@ public class PersonService {
     }
 
     @Transactional
-    public PersonDepartmentDTO insert(PersonDepartmentDTO request) {
+    public PersonDTO insert(PersonDTO request) {
         Person person = new Person();
 
         person.setName(request.getName());
         person.setSalary(request.getSalary());
 
-        if(!departmentRepository.existsById(request.getDepartment().getId())) {
+        if(!departmentRepository.existsById(request.getDepartmentId())) {
             throw new ResourceNotFoundException("ID does not exist");
         }
-        Department department = departmentRepository.getReferenceById(request.getDepartment().getId());
+        Department department = departmentRepository.getReferenceById(request.getDepartmentId());
 
         person.setDepartment(department);
         person = rep.save(person);
 
-        PersonDepartmentDTO dto = new PersonDepartmentDTO(person.getId(), person.getName(), person.getSalary(), new DepartmentDTO(person.getDepartment().getId(), person.getDepartment().getName()));
-
-        return dto;
+        return new PersonDTO(person.getId(), person.getName(), person.getSalary(), person.getDepartment().getId());
     }
 }
